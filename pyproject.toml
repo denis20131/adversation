@@ -15,6 +15,7 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.11"
+transformers = "^4.46.3"
 
 [tool.poetry.group.dev.dependencies]
 ispras-crisp = "^0.2.0"
