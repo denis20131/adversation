@@ -44,6 +44,11 @@ d = ["aiohttp (>=3.10)"]
 jupyter = ["ipython (>=7.8.0)", "tokenize-rt (>=3.2.0)"]
 uvloop = ["uvloop (>=0.15.2)"]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "bracex"
 version = "2.5.post1"
@@ -54,6 +59,11 @@ files = [
     {file = "bracex-2.5.post1-py3-none-any.whl", hash = "sha256:13e5732fec27828d6af308628285ad358047cec36801598368cb28bc631dbaf6"},
     {file = "bracex-2.5.post1.tar.gz", hash = "sha256:12c50952415bfa773d2d9ccb8e79651b8cdb1f31a42f6091b804f6ba2b4a66b6"},
 ]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "click"
@@ -69,6 +79,11 @@ files = [
 [package.dependencies]
 colorama = {version = "*", markers = "platform_system == \"Windows\""}
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "colorama"
 version = "0.4.6"
@@ -79,6 +94,11 @@ files = [
     {file = "colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"},
     {file = "colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"},
 ]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "deepmerge"
@@ -94,6 +114,11 @@ files = [
 [package.extras]
 dev = ["black", "build", "mypy", "pytest", "pyupgrade", "twine", "validate-pyproject[all]"]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "gitdb"
 version = "4.0.11"
@@ -107,6 +132,11 @@ files = [
 
 [package.dependencies]
 smmap = ">=3.0.1,<6"
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "gitpython"
@@ -126,12 +156,17 @@ gitdb = ">=4.0.1,<5"
 doc = ["sphinx (==4.3.2)", "sphinx-autodoc-typehints", "sphinx-rtd-theme", "sphinxcontrib-applehelp (>=1.0.2,<=1.0.4)", "sphinxcontrib-devhelp (==1.0.2)", "sphinxcontrib-htmlhelp (>=2.0.0,<=2.0.1)", "sphinxcontrib-qthelp (==1.0.3)", "sphinxcontrib-serializinghtml (==1.1.5)"]
 test = ["coverage[toml]", "ddt (>=1.1.1,!=1.4.3)", "mock", "mypy", "pre-commit", "pytest (>=7.3.1)", "pytest-cov", "pytest-instafail", "pytest-mock", "pytest-sugar", "typing-extensions"]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "ispras-crisp"
 version = "0.2.0"
 description = "Coding Rules at ISP"
 optional = false
-python-versions = "<4.0,>=3.9"
+python-versions = ">=3.9,<4.0"
 files = [
     {file = "ispras_crisp-0.2.0-py3-none-any.whl", hash = "sha256:939d5fb2772f72ef5cadd1afdd86a292841da9cd1345f424f790f4b4f1dfa069"},
     {file = "ispras_crisp-0.2.0.tar.gz", hash = "sha256:ed4120121c337b962f009e0a3b38b90dfabd03e65a74603aa93dc61fc63d52fc"},
@@ -148,6 +183,11 @@ ruff = ">=0.8.0,<0.9.0"
 tomlkit = ">=0.13.2,<0.14.0"
 wcmatch = ">=10.0,<11.0"
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "mypy-extensions"
 version = "1.0.0"
@@ -158,6 +198,11 @@ files = [
     {file = "mypy_extensions-1.0.0-py3-none-any.whl", hash = "sha256:4392f6c0eb8a5668a69e23d168ffa70f0be9ccfd32b5cc2d26a34ae5b844552d"},
     {file = "mypy_extensions-1.0.0.tar.gz", hash = "sha256:75dbf8955dc00442a438fc4d0666508a9a97b6bd41aa2f0ffe9d2f2725af0782"},
 ]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "packaging"
@@ -170,6 +215,11 @@ files = [
     {file = "packaging-24.2.tar.gz", hash = "sha256:c228a6dc5e932d346bc5739379109d49e8853dd8223571c7c5b55260edc0b97f"},
 ]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "pathspec"
 version = "0.12.1"
@@ -180,6 +230,11 @@ files = [
     {file = "pathspec-0.12.1-py3-none-any.whl", hash = "sha256:a0d503e138a4c123b27490a4f7beda6a01c6f288df0e4a8b79c7eb0dc7b4cc08"},
     {file = "pathspec-0.12.1.tar.gz", hash = "sha256:a482d51503a1ab33b1c67a6c3813a26953dbdc71c31dacaef9a838c4e29f5712"},
 ]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "platformdirs"
@@ -197,12 +252,17 @@ docs = ["furo (>=2024.8.6)", "proselint (>=0.14)", "sphinx (>=8.0.2)", "sphinx-a
 test = ["appdirs (==1.4.4)", "covdefaults (>=2.3)", "pytest (>=8.3.2)", "pytest-cov (>=5)", "pytest-mock (>=3.14)"]
 type = ["mypy (>=1.11.2)"]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "psutil"
 version = "6.1.0"
 description = "Cross-platform lib for process and system monitoring in Python."
 optional = false
-python-versions = "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,>=2.7"
+python-versions = ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*"
 files = [
     {file = "psutil-6.1.0-cp27-cp27m-macosx_10_9_x86_64.whl", hash = "sha256:ff34df86226c0227c52f38b919213157588a678d049688eded74c76c8ba4a5d0"},
     {file = "psutil-6.1.0-cp27-cp27m-manylinux2010_i686.whl", hash = "sha256:c0e0c00aa18ca2d3b2b991643b799a15fc8f0563d2ebb6040f64ce8dc027b942"},
@@ -224,8 +284,13 @@ files = [
 ]
 
 [package.extras]
-dev = ["black", "check-manifest", "coverage", "packaging", "pylint", "pyperf", "pypinfo", "pytest-cov", "requests", "rstcheck", "ruff", "sphinx", "sphinx_rtd_theme", "toml-sort", "twine", "virtualenv", "wheel"]
-test = ["pytest", "pytest-xdist", "setuptools"]
+dev = ["black", "check-manifest", "coverage", "packaging", "pylint", "pyperf", "pypinfo", "pytest-cov", "requests", "rstcheck", "ruff", "sphinx", "sphinx-rtd-theme", "toml-sort", "twine", "virtualenv", "wheel"]
+test = ["enum34", "futures", "ipaddress", "mock (==1.0.1)", "pytest (==4.6.11)", "pytest-xdist", "setuptools", "unittest2"]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "pycodestyle"
@@ -237,6 +302,11 @@ files = [
     {file = "pycodestyle-2.12.1-py2.py3-none-any.whl", hash = "sha256:46f0fb92069a7c28ab7bb558f05bfc0110dac69a0cd23c61ea0040283a9d78b3"},
     {file = "pycodestyle-2.12.1.tar.gz", hash = "sha256:6838eae08bbce4f6accd5d5572075c63626a15ee3e6f842df996bf62f6d73521"},
 ]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "ruff"
@@ -265,6 +335,11 @@ files = [
     {file = "ruff-0.8.0.tar.gz", hash = "sha256:a7ccfe6331bf8c8dad715753e157457faf7351c2b69f62f32c165c2dbcbacd44"},
 ]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "smmap"
 version = "5.0.1"
@@ -276,6 +351,11 @@ files = [
     {file = "smmap-5.0.1.tar.gz", hash = "sha256:dceeb6c0028fdb6734471eb07c0cd2aae706ccaecab45965ee83f11c8d3b1f62"},
 ]
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [[package]]
 name = "tomlkit"
 version = "0.13.2"
@@ -286,6 +366,11 @@ files = [
     {file = "tomlkit-0.13.2-py3-none-any.whl", hash = "sha256:7a974427f6e119197f670fbbbeae7bef749a6c14e793db934baefc1b5f03efde"},
     {file = "tomlkit-0.13.2.tar.gz", hash = "sha256:fff5fe59a87295b278abd31bec92c15d9bc4a06885ab12bcea52c71119392e79"},
 ]
+
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
 
 [[package]]
 name = "wcmatch"
@@ -301,7 +386,12 @@ files = [
 [package.dependencies]
 bracex = ">=2.1.1"
 
+[package.source]
+type = "legacy"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+reference = "nexus"
+
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.11"
-content-hash = "794803d2d57a6dcaff227bb36ad6abccf05148fc180ae0b9ddb30ad032f86856"
+content-hash = "36742df5b3e02110455451ed9552544c1c96175376113674c704161d72ec1c2c"

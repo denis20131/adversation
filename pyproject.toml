@@ -19,6 +19,11 @@ python = "^3.11"
 [tool.poetry.group.dev.dependencies]
 ispras-crisp = "^0.2.0"
 
+[[tool.poetry.source]]
+name = "nexus"
+url = "https://nexus.intra.ispras.ru/repository/pypi-public/simple"
+priority = "primary"
+
 [tool.crisp]
 exclude = []
 line-length = 88
