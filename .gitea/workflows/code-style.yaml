@@ -10,7 +10,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Poetry project
-        uses: https://git.ai.intra.ispras.ru/actions/setup-poetry@v1.1
+        uses: https://git.ai.intra.ispras.ru/actions/setup-poetry@main
         with:
           poetry-version: "1.8.4"
           python-version: "3.11"
