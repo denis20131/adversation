@@ -9,6 +9,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set proxy
+        run: |
+          echo "HTTP_PROXY=http://195.250.84.236:3128" >> "$GITHUB_ENV"
+          echo "HTTPS_PROXY=http://195.250.84.236:3128" >> "$GITHUB_ENV"
       - name: Setup Poetry project
         uses: https://git.ai.intra.ispras.ru/actions/setup-poetry@v1
         with:
