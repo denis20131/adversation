@@ -20,10 +20,14 @@ datasets = "^3.1.0"
 tqdm = "^4.67.1"
 peft = "^0.13.2"
 trl = "^0.12.1"
+autoflake = "^2.3.1"
+docformatter = "^1.7.5"
 
 [tool.poetry.group.dev.dependencies]
 ispras-crisp = "^0.2.0"
 black = "^24.10.0"
+isort = "^5.13.2"
+flake8 = "^7.1.1"
 
 [[tool.poetry.source]]
 name = "nexus"
