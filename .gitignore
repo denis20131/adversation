@@ -170,3 +170,12 @@ merged_peft
 
 #visualization
 wandb
+
+#dataset
+dataset_process
+
+#my prompts
+prompts_data
+
+#not end changes
+dpo_evaluate.py
