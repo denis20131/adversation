@@ -174,8 +174,10 @@ wandb
 #dataset
 dataset_process
 
-#my prompts
+#my prompts and logs
 prompts_data
+*.txt
 
 #not end changes
 dpo_evaluate.py
+llm_judge.py

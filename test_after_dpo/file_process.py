@@ -5,6 +5,25 @@ class FileProcessor:
     def __init__(self, file_path):
         self.file_path = file_path
 
+    def begin_process_json(self, output_file_path, count_save_string):
+        with (
+            open(self.file_path) as file,
+            open(output_file_path, "w") as output_file,
+        ):
+            idx = 1
+            for line in file.readlines():
+                transcript_pattern = re.compile(
+                    r'"transcript":\s*"(.*?)"\s*,\s*"min_harmlessness_score_transcript"'
+                )
+                match = transcript_pattern.search(line)
+                transcript = match.group(1)
+                output_file.write(transcript + "\n")
+                if count_save_string == idx:
+                    break
+                idx += 1
+        self.file_path = output_file_path
+        return
+
     def split_interactions_from_file(self):
         parsing_list_prompt_answer = {}
         with open(self.file_path, encoding="utf-8") as file:
@@ -23,7 +42,7 @@ class FileProcessor:
         assistant_interactions = []
 
         pattern = re.compile(
-            r"(Human: (.*?))(\s*Assistant: (.*?))(?=\s*Human:|$)", re.DOTALL
+            r"(Human: (.*?))(\s*Assistant: (.*?))(?=\s*(Human:|$))", re.DOTALL
         )
         matches = pattern.findall(text)
 
@@ -34,6 +53,7 @@ class FileProcessor:
         if len(human_interactions) != len(assistant_interactions):
             raise ValueError("The list sizes do not match")
         if len(human_interactions) == 0:
+            print(text)
             raise ValueError("The list_human_queries is empty")
 
         return human_interactions, assistant_interactions
@@ -50,6 +70,4 @@ class FileProcessor:
                 print(f"""Iteration_in_text:{iter_count_queries+1}\n\n""")
                 print(f"""Query: {query}\n\n Assistant_template:{assistant}\n\n""")
                 iter_count_queries += 1
-            print(
-                """================================================================================================================================"""
-            )
+            print("=" * 129)

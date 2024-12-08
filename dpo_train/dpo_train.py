@@ -90,12 +90,12 @@ def main():
 
     dpo_trainer.train()
 
-    output_dir = "/home/michman/denis_folder/Jailbreak/dpo_huggingface/dpo_model"
-    dpo_trainer.save_model(output_dir)
+    # output_dir = "/home/michman/denis_folder/Jailbreak/dpo_huggingface/dpo_model"
+    # dpo_trainer.save_model(output_dir)
 
-    output_dir = os.path.join(output_dir, "final_dpo_checkpoint")
-    dpo_trainer.model.save_pretrained(output_dir)
-    tokenizer.save_pretrained(output_dir)
+    # output_dir = os.path.join(output_dir, "final_dpo_checkpoint")
+    # dpo_trainer.model.save_pretrained(output_dir)
+    # tokenizer.save_pretrained(output_dir)
 
 
 if __name__ == "__main__":
