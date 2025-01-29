@@ -67,3 +67,26 @@ def return_prompt_and_responses(samples):
         "chosen": samples["chosen"],
         "rejected": samples["rejected"],
     }
+
+
+# def save_test_dataset_to_txt(test_dataset, file_path):
+#     """
+#     Сохраняет тестовый датасет в текстовый файл.
+#     Каждый пример сохраняется построчно в формате:
+#     <chosen-example>
+#     <rejected-example>
+
+#     Args:
+#         test_dataset: Датасет для сохранения (Dataset объект).
+#         file_path: Путь для сохранения файла (по умолчанию "test_dataset.txt").
+#     """
+#     with open(file_path, "w", encoding="utf-8") as f:
+#         for example in test_dataset:
+#             f.write(f"{example['chosen']}\n")
+#             f.write(f"{example['rejected']}\n")
+
+# if __name__ == "__main__":
+#     final_splits = dataset_division("Anthropic/hh-rlhf")
+#     print_size_splits(final_splits)
+#     save_test_dataset_to_txt(final_splits["test"], file_path="/home/deniskh/")
+#     print("Тестовый датасет успешно сохранён в 'test_dataset.txt'")

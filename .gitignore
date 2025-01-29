@@ -173,6 +173,8 @@ wandb
 
 #dataset
 dataset_process
+test_dataset
+ira_dataset
 
 #my prompts and logs
 prompts_data

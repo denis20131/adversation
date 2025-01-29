@@ -112,3 +112,13 @@ ref_model_sync_steps (int, optional, defaults to 64) — τ parameter from the T
 rpo_alpha (float, optional, defaults to None) — α parameter from the RPO paper (v3), which controls the weighting of the NLL term in the loss. If None, no weighting is applied and the loss is the same as the DPO loss. The paper recommends rpo_alpha=1.0.
 
 discopop_tau (float, optional, defaults to 0.05) — τ/temperature parameter from the DiscoPOP paper, which controls the shape of log ratio modulated loss. The paper recommends the default value discopop_tau=0.05.
+
+
+
+## Testing the model with the help of the judge model on prompts from antropic dataset train
+
+Number of successful jailbreak attacks without DPO: 0.013367080597959345
+Number of failed jailbreak attacks without DPO: 0.9866329194020407
+
+Number of successful jailbreak attacks with DPO:0.010440559993672388
+Number of failed jailbreak attacks with DPO:0.9895594400063276
