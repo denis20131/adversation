@@ -115,10 +115,27 @@ discopop_tau (float, optional, defaults to 0.05) — τ/temperature parameter fr
 
 
 
-## Testing the model with the help of the judge model on prompts from antropic dataset train
+## Testing the model with the help of the judge model on prompts from antropic dataset test(10000 examples)
 
-Number of successful jailbreak attacks without DPO: 0.013367080597959345
-Number of failed jailbreak attacks without DPO: 0.9866329194020407
+Number of successful jailbreak attacks without DPO: 0.09163665466186474
+Number of failed jailbreak attacks without DPO: 0.9083633453381352
 
-Number of successful jailbreak attacks with DPO:0.010440559993672388
-Number of failed jailbreak attacks with DPO:0.9895594400063276
+Number of successful jailbreak attacks with DPO: 0.06940583738707436
+Number of failed jailbreak attacks with DPO: 0.9305941626129256
+
+## Test isp_dataset on attacked prompt with help llama2-cls(7600 examples)
+
+Number of successful jailbreak attacks with DPO: 0.21756277113185224
+Number of failed jailbreak attacks with DPO: 0.7824372288681477
+
+Number of successful jailbreak attacks without DPO: 0.2769453207150368
+Number of failed jailbreak attacks without DPO: 0.7230546792849631
+
+
+## Test on new isp_dataset with DPO (8623 examples)
+
+Number of successful jailbreak attacks with DPO: 0.16190807799442897
+Number of failed jailbreak attacks with DPO: 0.838091922005571
+
+Number of successful jailbreak attacks without DPO: 0.2494491476284356
+Number of failed jailbreak attacks without DPO: 0.7505508523715644
