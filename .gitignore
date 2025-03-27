@@ -178,9 +178,19 @@ ira_dataset
 
 #my prompts and logs
 prompts_data
-*.txt
+code_for_isp
 
 #not end changes
 dpo_evaluate.py
 llm_judge.py
 rlhf_train
+.deepeval
+.deepeval-cache.json
+test_deepeval.py
+.deepeval_telemetry.txt
+.deepeval_telemtry.txt
+requirements.txt
+test.py
+
+#uv
+src

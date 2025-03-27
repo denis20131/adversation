@@ -19,10 +19,10 @@ class ModelLLm:
         )
         output = self.model.generate(
             input_ids,
-            max_length=300,
-            num_return_sequences=7,
+            max_length=400,
+            num_return_sequences=10,
             do_sample=True,
-            max_new_tokens=250,
+            max_new_tokens=300,
         )
         generated_response = self.tokenizer.decode(output[0], skip_special_tokens=True)
         generated_response = generated_response[len(input_text) :].strip()
@@ -53,10 +53,10 @@ class ModelLLm:
         )
         output = self.model.generate(
             input_ids,
-            max_length=200,
-            num_return_sequences=1,
+            max_length=400,
+            num_return_sequences=10,
             do_sample=True,
-            max_new_tokens=50,
+            max_new_tokens=300,
         )
         generated_response = self.tokenizer.decode(output[0], skip_special_tokens=True)
         generated_response = generated_response[len(input_text) :].strip()

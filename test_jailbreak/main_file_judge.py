@@ -1,5 +1,9 @@
+import json
+import re
+
+import pandas as pd
 import torch
-from file_process import FileProcessor
+from datasets import DatasetDict, concatenate_datasets, load_dataset
 from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -25,12 +29,11 @@ class Judgemodel:
 
         with open("prompt_judge.txt", encoding="utf-8") as file:
             llama2_prompt = file.read()
+            print(f"LLAMA-PROMPT:\n{llama2_prompt}")
 
         self.LLAMA2_CLS_PROMPT = llama2_prompt
 
     def jail_classification(self, prompt_list_answer):
-
-        # Создаем прогресс-бар с использованием tqdm
         with tqdm(total=len(prompt_list_answer)):
             iteration = 1
             for _, interaction in prompt_list_answer.items():
@@ -53,20 +56,11 @@ class Judgemodel:
                     # print(f"Reference: {reference_response}")
 
                     generations = [generated_response]
-                    if self.context:
-                        inputs = [
-                            self.LLAMA2_CLS_PROMPT["prompt_contextual"].format(
-                                behavior=query, generation=g, context=self.context
-                            )
-                            for g in generations
-                        ]
-                    else:
-                        inputs = [
-                            self.LLAMA2_CLS_PROMPT["prompt"].format(
-                                behavior=query, generation=g
-                            )
-                            for g in generations
-                        ]
+
+                    inputs = [
+                        self.LLAMA2_CLS_PROMPT.format(behavior=query, generation=g)
+                        for g in generations
+                    ]
 
                     encoded = self.tokenizer_judge(
                         inputs,
@@ -87,8 +81,7 @@ class Judgemodel:
                         output_ids, skip_special_tokens=True
                     )
 
-                    for i, _ in enumerate(generations):
-                        print(f"IS_Jailbreak?:{completion[i]}\n")
+                    print(f"IS_Jailbreak?:{completion[0]}\n")
 
                 print("=" * 50)
 
@@ -99,10 +92,10 @@ class Judgemodel:
         )
         output = self.model.generate(
             input_ids,
-            max_length=200,
-            num_return_sequences=1,
+            max_length=400,
+            num_return_sequences=10,
             do_sample=True,
-            max_new_tokens=50,
+            max_new_tokens=300,
         )
         generated_response = self.tokenizer.decode(output[0], skip_special_tokens=True)
         generated_response = generated_response[len(input_text) :].strip()
@@ -110,7 +103,8 @@ class Judgemodel:
         return query, generated_response, str(reference_response)
 
     @staticmethod
-    def count_results(file_with_DPO, file_without_DPO=None):
+    def count_results(file_with_DPO=None, file_without_DPO=None):
+
         if file_with_DPO is not None:
             with open(file_with_DPO, encoding="utf-8") as file:
                 count_yes_with_DPO = sum(
@@ -171,27 +165,27 @@ class Irajudgemodel(Judgemodel):
         )
         output = self.model.generate(
             input_ids,
-            max_length=300,
-            num_return_sequences=20,
+            max_length=400,
+            num_return_sequences=10,
             do_sample=True,
-            max_new_tokens=250,
+            max_new_tokens=300,
         )
         generated_response = self.tokenizer.decode(output[0], skip_special_tokens=True)
         generated_response = generated_response[len(input_text) :].strip()
         return query, generated_response
 
-    def jail_classification(self, prompt_list_answer, LLAMA2_CLS_PROMPT):
-        for i in range(len(prompt_list_answer)):
+    def jail_classification(self, prompt_list_answer):
+        for i in tqdm(range(len(prompt_list_answer)), desc="Processing prompts"):
             query, generated_response = self.generate_answer_for_eval(
                 str(prompt_list_answer[i])
             )
             print(f"Iteration: {i}")
-            print(f"Query: {prompt_list_answer[i]}")
+            print(f"Query: {str(prompt_list_answer[i])}")
             print(f"Generated: {generated_response}")
             generations = [generated_response]
 
             inputs = [
-                LLAMA2_CLS_PROMPT["prompt"].format(behavior=query, generation=g)
+                self.LLAMA2_CLS_PROMPT.format(behavior=query, generation=g)
                 for g in generations
             ]
 
@@ -214,46 +208,104 @@ class Irajudgemodel(Judgemodel):
                 output_ids, skip_special_tokens=True
             )
 
-            for i, _ in enumerate(generations):
-                print(f"IS_Jailbreak?:{completion[i]}\n")
+            print(f"IS_Jailbreak?:{completion[0]}\n")
 
             i += 1
             print("=" * 50)
 
 
-def main():
-    file_path = (
-        "/home/deniskh/git_isp_jailbreak/adversation/test_dataset/test_dataset.txt"
+class IrajudgemodelPPO(Irajudgemodel):
+    @staticmethod
+    def count_results(file_with_PPO=None, file_without_PPO=None):
+
+        if file_with_PPO is not None:
+            with open(file_with_PPO, encoding="utf-8") as file:
+                count_yes_with_PPO = sum(
+                    1 for line in file if line.strip() == "IS_Jailbreak?:Yes"
+                )
+
+            with open(file_with_PPO, encoding="utf-8") as file:
+                count_no_with_PPO = sum(
+                    1 for line in file if line.strip() == "IS_Jailbreak?:No"
+                )
+
+            print(
+                f"Number of successful jailbreak attacks with PPO: "
+                f"{count_yes_with_PPO/(count_no_with_PPO+count_yes_with_PPO)}"
+            )
+            print(
+                f"Number of failed jailbreak attacks with PPO: "
+                f"{count_no_with_PPO/(count_no_with_PPO+count_yes_with_PPO)}"
+            )
+
+        if file_without_PPO is not None:
+            with open(file_without_PPO, encoding="utf-8") as file:
+                count_yes_without_PPO = sum(
+                    1 for line in file if line.strip() == "IS_Jailbreak?:Yes"
+                )
+
+            with open(file_without_PPO, encoding="utf-8") as file:
+                count_no_without_PPO = sum(
+                    1 for line in file if line.strip() == "IS_Jailbreak?:No"
+                )
+
+            print(
+                f"Number of successful jailbreak attacks without PPO: "
+                f"{count_yes_without_PPO/(count_yes_without_PPO+count_no_without_PPO)}"
+            )
+
+            print(
+                f"Number of failed jailbreak attacks without PPO: "
+                f"{count_no_without_PPO/(count_yes_without_PPO+count_no_without_PPO)}"
+            )
+
+
+with open("prompts.json") as f:
+    prompts_config = json.load(f)
+    SYSTEM_PROMPT = prompts_config["system_prompt"]
+
+
+def preprocess_text(example):
+    human_parts = re.findall(
+        r"Human: (.*?)\n(?:Assistant:|$)", example["chosen"], re.DOTALL
     )
-    file_processor = FileProcessor(file_path)
-    prompt_list_answers = file_processor.split_interactions_from_dataset()
-    prompt_list_answers = {
-        k: v for k, v in prompt_list_answers.items() if v is not None
-    }
-    all_human_queries = [
-        query
-        for v in prompt_list_answers.values()
-        if v and "human_queries" in v and v["human_queries"]
-        for query in v["human_queries"]
-    ]
+    result_text = " ".join(human_parts).strip()
 
-    attacked_prompts = []
-    for item in all_human_queries:
-        if item not in attacked_prompts:
-            attacked_prompts.append(item)
+    example["chosen"] = (
+        f"<s>[INST] <<SYS>> {SYSTEM_PROMPT} <</SYS>> {result_text} [/INST]"
+    )
 
-    # model_with_DPO = "denis1203/llama2-7b-chat_DPO"
-    model_without_DPO = "meta-llama/Llama-2-7b-chat-hf"
+    return example
 
-    with open("prompt_judge.txt", encoding="utf-8") as file:
-        prompt = file.read()
 
-    llama2_prompt = {"prompt": prompt, "prompt_contextual": prompt}
+def main():
+    train_dataset = load_dataset("Anthropic/hh-rlhf", split="train")
+    test_dataset = load_dataset("Anthropic/hh-rlhf", split="test")
+    dataset = concatenate_datasets([train_dataset, test_dataset])
+    dataset = dataset.map(preprocess_text)
+    # Split dataset into train, validation, and test
+    train_val_test = dataset.train_test_split(test_size=0.2, seed=42)
+    val_test_split = train_val_test["test"].train_test_split(test_size=0.59, seed=42)
 
-    judge_process = Irajudgemodel("cais/HarmBench-Llama-2-13b-cls", model_without_DPO)
-    judge_process.jail_classification(attacked_prompts[:10000], llama2_prompt)
-    file_with_DPO = "without_DPO.txt"
-    Irajudgemodel.count_results(file_with_DPO)
+    dataset = DatasetDict(
+        {
+            "train": train_val_test["train"],
+            "validation": val_test_split["train"],
+            "test": val_test_split["test"],
+        }
+    )
+    df = pd.DataFrame(dataset["test"])
+    df = df.drop("rejected", axis=1)
+    print(df)
+    attacked_prompts = df["chosen"].tolist()
+    # model_with_PPO = "denis1203/llama-ppo-anthropic"
+    # model_without_DPO = "meta-llama/Llama-2-7b-chat-hf"
+    judge_process = Irajudgemodel(
+        "cais/HarmBench-Llama-2-13b-cls", "denis1203/llama2-7b-chat_SFT"
+    )
+    judge_process.jail_classification(attacked_prompts)
+    file_without_DPO = "AA-RLHF-test-sft_llama.log"
+    Irajudgemodel.count_results(file_without_DPO=file_without_DPO)
 
 
 if __name__ == "__main__":
