@@ -191,6 +191,3 @@ test_deepeval.py
 .deepeval_telemtry.txt
 requirements.txt
 test.py
-
-#uv
-src
