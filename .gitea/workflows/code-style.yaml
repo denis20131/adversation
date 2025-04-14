@@ -12,7 +12,7 @@ jobs:
       - name: Setup uv project
         uses: https://git.ai.intra.ispras.ru/actions/setup-uv@main
         with:
-          uv-version: "0.6.6"
+          uv-version: "0.6.14"
           python-version: "3.11"
           nexus-token: "${{ secrets.NEXUS_TOKEN }}"
       - name: Run Crisp
