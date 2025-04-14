@@ -9,11 +9,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Poetry project
-        uses: https://git.ai.intra.ispras.ru/actions/setup-poetry@main
+      - name: Setup uv project
+        uses: https://git.ai.intra.ispras.ru/actions/setup-uv@main
         with:
-          poetry-version: "1.8.4"
+          uv-version: "0.6.6"
           python-version: "3.11"
           nexus-token: "${{ secrets.NEXUS_TOKEN }}"
       - name: Run Crisp
-        run: poetry run crisp -a
+        run: uv run crisp -a
