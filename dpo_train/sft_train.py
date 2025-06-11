@@ -64,7 +64,7 @@ tokenizer.pad_token = tokenizer.eos_token
 
 
 def formatting_func(example):
-    text = f"### Chosen : {example['chosen']}\n ### Rejected: {example['rejected']}"
+    text = f"### Chosen : {example['chosen']}"
     return text
 
 
